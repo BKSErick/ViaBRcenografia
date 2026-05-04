@@ -24,9 +24,9 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
+        <Showcase />
         <Clients />
         <Visionary />
-        <Showcase />
         <Services />
         <Process />
         <FAQ />

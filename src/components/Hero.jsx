@@ -1,20 +1,62 @@
 import { useState } from 'react'
 import { ArrowRight, Check } from 'lucide-react'
 import { Reveal } from './Reveal'
+import { supabase } from '../lib/supabase'
 
 export const Hero = () => {
   const [form, setForm] = useState({ name: '', email: '', company: '', phone: '', location: '', day: '', month: '', year: '', budget: '', service: '' })
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle')
   const [errs, setErrs] = useState({})
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
     const x = {}
-    if (!form.name.trim()) x.name = '!'
     if (!form.email.trim() || !/@/.test(form.email)) x.email = '!'
     if (!form.company.trim()) x.company = '!'
     setErrs(x)
-    if (Object.keys(x).length === 0) setSent(true)
+    if (Object.keys(x).length > 0) return
+
+    setStatus('loading')
+    const dataEvento = [form.day, form.month, form.year].filter(Boolean).join('/')
+    const mensagem = [
+      form.location && `Local: ${form.location}`,
+      dataEvento && `Data: ${dataEvento}`,
+      form.budget && `Verba: ${form.budget}`,
+      form.service && `Serviço: ${form.service}`,
+    ].filter(Boolean).join(' | ')
+
+    try {
+      const { error } = await supabase.from('viabr_leads').insert([{
+        nome: form.company,
+        email: form.email,
+        telefone: form.phone,
+        empresa: form.company,
+        mensagem,
+        origem: 'Hero - Via BR',
+      }])
+      if (error) console.error('Supabase:', error)
+
+      const fd = new FormData()
+      fd.append('access_key', 'c00360e5-7e9c-448d-94db-b3f87fea3b10')
+      fd.append('from_name', 'Via BR Cenografia - Site')
+      fd.append('subject', `Novo Lead Hero: ${form.company}`)
+      fd.append('Empresa', form.company)
+      fd.append('Email', form.email)
+      fd.append('Telefone', form.phone)
+      fd.append('Local do Evento', form.location)
+      fd.append('Data do Evento', dataEvento)
+      fd.append('Verba Estimada', form.budget)
+      fd.append('Serviço', form.service)
+
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd })
+      const json = await res.json()
+      if (!json.success) throw new Error('Web3Forms error')
+
+      setStatus('success')
+    } catch (err) {
+      console.error(err)
+      setStatus('error')
+    }
   }
 
   return (
@@ -79,14 +121,14 @@ export const Hero = () => {
           <div className="relative group">
             <div className="absolute inset-0 bg-[var(--color-vborange)]/20 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
             <div className="relative bg-white/[0.03] backdrop-blur-3xl rounded-2xl p-7 md:p-10 border border-white/10 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.5)]">
-              {sent ? (
+              {status === 'success' ? (
                 <div className="py-20 text-center">
                   <div className="w-20 h-20 mx-auto rounded-full bg-[var(--color-vborange)] text-white flex items-center justify-center mb-8 shadow-xl shadow-[var(--color-vborange)]/20 animate-bounce">
                     <Check size={40} />
                   </div>
                   <h3 className="text-3xl font-black text-white mb-4 tracking-tight">Recebido!</h3>
                   <p className="text-white/50 text-lg leading-relaxed max-w-[24ch] mx-auto">Nossa diretoria de cenografia entrará em contato em até 48h.</p>
-                  <button onClick={() => setSent(false)} className="mt-10 text-sm font-bold text-[var(--color-vborange)] hover:text-white transition-colors uppercase tracking-widest">
+                  <button onClick={() => setStatus('idle')} className="mt-10 text-sm font-bold text-[var(--color-vborange)] hover:text-white transition-colors uppercase tracking-widest">
                     Enviar novo briefing
                   </button>
                 </div>
@@ -147,8 +189,11 @@ export const Hero = () => {
                     </select>
                   </div>
 
-                  <button type="submit" className="w-full bg-white hover:bg-[var(--color-vborange)] text-[var(--color-ink)] hover:text-white font-black uppercase tracking-widest text-xs py-5 rounded-full transition-all duration-500 shadow-xl shadow-black/20 mt-10">
-                    Fale com um especialista agora
+                  {status === 'error' && (
+                    <p className="text-red-400 text-xs text-center mt-2">Erro ao enviar. Tente novamente ou contate por e-mail.</p>
+                  )}
+                  <button type="submit" disabled={status === 'loading'} className="w-full bg-white hover:bg-[var(--color-vborange)] text-[var(--color-ink)] hover:text-white font-black uppercase tracking-widest text-xs py-5 rounded-full transition-all duration-500 shadow-xl shadow-black/20 mt-10 disabled:opacity-60">
+                    {status === 'loading' ? 'Enviando...' : 'Fale com um especialista agora'}
                   </button>
                   <p className="text-center text-[9px] uppercase tracking-[0.2em] text-white/20 mt-6">Atendimento Prioritário, Sigilo Absoluto</p>
                 </form>
