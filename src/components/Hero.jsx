@@ -82,13 +82,13 @@ export const Hero = () => {
             </div>
           </Reveal>
           <Reveal delay={0.08}>
-            <h1 className="text-white font-bold leading-[1.15] tracking-tight" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.5rem)' }}>
+            <h1 className="text-white font-bold leading-[1.15] tracking-tight" style={{ fontSize: 'clamp(2rem, 4vw, 2.5rem)' }}>
               35 anos, 3 continentes,<br />
               <span className="text-[var(--color-vborange)]">projetos que definiram<br />o padrão do setor.</span>
             </h1>
           </Reveal>
           <Reveal delay={0.16}>
-            <p className="text-white/60 text-lg md:text-xl mt-7 max-w-[54ch] font-light leading-relaxed">
+            <p className="text-white/60 text-sm md:text-lg mt-7 max-w-[54ch] font-light leading-relaxed">
               São Paulo, Lisboa, Miami, mais de 420 projetos entregues para marcas que exigem estrutura física à altura do seu marketing. Feiras, convenções e ativações globais.
             </p>
           </Reveal>
@@ -103,7 +103,7 @@ export const Hero = () => {
             </div>
           </Reveal>
           <Reveal delay={0.32}>
-            <div className="mt-16 flex flex-wrap items-center gap-12 text-white">
+            <div className="mt-16 grid grid-cols-3 md:flex md:flex-wrap md:gap-12 text-white gap-4">
               {[{ v: '+30', l: 'Anos de Mercado' }, { v: '+420', l: 'Entregas Reais' }, { v: '3', l: 'Continentes' }].map(({ v, l }) => (
                 <div key={l}>
                   <div className="text-4xl md:text-5xl font-black leading-none flex items-baseline">
@@ -207,11 +207,11 @@ export const Hero = () => {
         <div className="mx-auto max-w-[1280px] px-6 lg:px-8 py-4 flex flex-wrap items-center justify-center gap-x-10 gap-y-2 text-[11px] tracking-[0.2em] uppercase font-semibold">
           <span className="text-[var(--color-vborange)]">★</span>
           <span>Feiras & Convenções</span>
-          <span className="text-[var(--color-vborange)]">,</span>
+          <span className="hidden sm:inline text-[var(--color-vborange)]">·</span>
           <span>Ativações de marca</span>
-          <span className="text-[var(--color-vborange)]">,</span>
+          <span className="hidden sm:inline text-[var(--color-vborange)]">·</span>
           <span>Experiências imersivas</span>
-          <span className="text-[var(--color-vborange)]">,</span>
+          <span className="hidden sm:inline text-[var(--color-vborange)]">·</span>
           <span>Logística global</span>
           <span className="text-[var(--color-vborange)]">★</span>
         </div>

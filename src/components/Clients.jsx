@@ -53,7 +53,7 @@ export const Visionary = () => (
         <div className="text-center max-w-3xl mx-auto">
           <div className="text-[10px] tracking-[0.3em] uppercase font-bold text-[var(--color-vborange)] mb-4">DNA Operacional</div>
           <h2 className="text-[var(--color-ink)] font-black leading-[1.05] tracking-tight" style={{ fontSize: 'clamp(2rem,4.5vw,3.5rem)' }}>
-            Por que <span className="text-[var(--color-vborange)]">marcas globais</span><br className="hidden md:block" />escolhem a nossa engenharia?
+            Por que <span className="text-[var(--color-vborange)]">marcas globais</span>{' '}<br className="hidden md:block" />escolhem a nossa engenharia?
           </h2>
           <p className="mt-6 text-[var(--color-slate)] text-lg leading-relaxed font-light">
             Três décadas entregando presença de marca que atravessa fronteiras. Unimos o rigor da engenharia à sensibilidade da arquitetura efêmera.
