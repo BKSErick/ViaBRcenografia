@@ -37,7 +37,7 @@ export const Hero = () => {
       if (error) console.error('Supabase:', error)
 
       const fd = new FormData()
-      fd.append('access_key', 'c00360e5-7e9c-448d-94db-b3f87fea3b10')
+      fd.append('access_key', import.meta.env.VITE_WEB3FORMS_KEY)
       fd.append('from_name', 'Via BR Cenografia - Site')
       fd.append('subject', `Novo Lead Hero: ${form.company}`)
       fd.append('Empresa', form.company)
