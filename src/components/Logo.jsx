@@ -9,7 +9,7 @@ export const Logo = ({ variant = 'dark' }) => (
           ? { filter: 'brightness(0) invert(1)' }
           : variant === 'orange'
           ? { filter: 'brightness(0) saturate(100%) invert(48%) sepia(89%) saturate(2476%) hue-rotate(7deg) brightness(100%) contrast(103%)' }
-          : {}
+          : { filter: 'brightness(0)' }
       }
     />
   </div>
