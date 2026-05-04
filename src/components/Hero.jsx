@@ -24,6 +24,12 @@ export const Hero = () => {
       </div>
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[var(--color-vborange)]/10 blur-[120px] rounded-full -mr-64 -mt-64" />
       <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[var(--color-vborange)]/5 blur-[100px] rounded-full -ml-32 -mb-32" />
+      <video
+        autoPlay muted loop playsInline
+        aria-hidden
+        className="absolute inset-0 w-full h-full object-cover opacity-[0.08] pointer-events-none"
+        src="/assets/hero-bg.mp4"
+      />
 
       <div className="relative mx-auto max-w-[1280px] px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div>
