@@ -26,7 +26,7 @@ export const ContactForm = () => {
 
       // 2. Disparar Email via Web3Forms (gratuito)
       const web3FormData = new FormData()
-      web3FormData.append('access_key', import.meta.env.VITE_WEB3FORMS_KEY)
+      web3FormData.append('access_key', import.meta.env.VITE_WEB3FORMS_KEY || 'c00360e5-7e9c-448d-94db-b3f87fea3b10')
       web3FormData.append('from_name', 'Via BR Cenografia - Site')
       web3FormData.append('subject', `Novo Briefing de ${formData.nome} (${formData.empresa})`)
       web3FormData.append('Nome', formData.nome)
