@@ -1,7 +1,7 @@
 export const Logo = ({ variant = 'dark' }) => (
   <div className="flex items-center">
     <img
-      src="/assets/viabr-logo.svg"
+      src="/assets/LogocertoVIA.svg"
       alt="Via BR Cenografia"
       className="h-9 md:h-10 w-auto"
       style={
