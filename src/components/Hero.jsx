@@ -8,7 +8,7 @@ export const Hero = () => {
   const [status, setStatus] = useState('idle')
   const [errs, setErrs] = useState({})
 
-  const submit = async (e) => {
+  const submit = (e) => {
     e.preventDefault()
     const x = {}
     if (!form.email.trim() || !/@/.test(form.email)) x.email = '!'
@@ -16,47 +16,55 @@ export const Hero = () => {
     setErrs(x)
     if (Object.keys(x).length > 0) return
 
-    setStatus('loading')
     const dataEvento = [form.day, form.month, form.year].filter(Boolean).join('/')
-    const mensagem = [
-      form.location && `Local: ${form.location}`,
-      dataEvento && `Data: ${dataEvento}`,
-      form.budget && `Verba: ${form.budget}`,
-      form.service && `Serviço: ${form.service}`,
-    ].filter(Boolean).join(' | ')
 
-    try {
-      const { error } = await supabase.from('viabr_leads').insert([{
-        nome: form.company,
-        email: form.email,
-        telefone: form.phone,
-        empresa: form.company,
-        mensagem,
-        origem: 'Hero - Via BR',
-      }])
-      if (error) console.error('Supabase:', error)
+    // 1. Abrir WhatsApp com mensagem estruturada (gesto direto do usuário, sem await antes)
+    const linhas = [
+      'Olá! Gostaria de falar com um especialista da Via BR Cenografia.',
+      '',
+      `*Empresa:* ${form.company || '-'}`,
+      `*Email:* ${form.email || '-'}`,
+      `*Telefone:* ${form.phone || '-'}`,
+      `*Local do evento:* ${form.location || '-'}`,
+      `*Data do evento:* ${dataEvento || 'a definir'}`,
+      `*Verba estimada:* ${form.budget || '-'}`,
+      `*Serviço:* ${form.service || '-'}`,
+    ]
+    const msg = encodeURIComponent(linhas.join('\n'))
+    window.open(`https://wa.me/5511963320534?text=${msg}`, '_blank', 'noopener')
 
-      const fd = new FormData()
-      fd.append('access_key', import.meta.env.VITE_WEB3FORMS_KEY || 'c00360e5-7e9c-448d-94db-b3f87fea3b10')
-      fd.append('from_name', 'Via BR Cenografia - Site')
-      fd.append('subject', `Novo Lead Hero: ${form.company}`)
-      fd.append('Empresa', form.company)
-      fd.append('Email', form.email)
-      fd.append('Telefone', form.phone)
-      fd.append('Local do Evento', form.location)
-      fd.append('Data do Evento', dataEvento)
-      fd.append('Verba Estimada', form.budget)
-      fd.append('Serviço', form.service)
+    // 2. Salvar lead em background (best-effort, não bloqueia o WhatsApp)
+    const mensagem = linhas.slice(2).join(' | ')
+    ;(async () => {
+      try {
+        const { error } = await supabase.from('viabr_leads').insert([{
+          nome: form.company,
+          email: form.email,
+          telefone: form.phone,
+          empresa: form.company,
+          mensagem,
+          origem: 'Hero - Via BR',
+        }])
+        if (error) console.error('Supabase:', error)
 
-      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd })
-      const json = await res.json()
-      if (!json.success) throw new Error('Web3Forms error')
+        const fd = new FormData()
+        fd.append('access_key', import.meta.env.VITE_WEB3FORMS_KEY || 'c00360e5-7e9c-448d-94db-b3f87fea3b10')
+        fd.append('from_name', 'Via BR Cenografia - Site')
+        fd.append('subject', `Novo Lead Hero: ${form.company}`)
+        fd.append('Empresa', form.company)
+        fd.append('Email', form.email)
+        fd.append('Telefone', form.phone)
+        fd.append('Local do Evento', form.location)
+        fd.append('Data do Evento', dataEvento)
+        fd.append('Verba Estimada', form.budget)
+        fd.append('Serviço', form.service)
+        await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd })
+      } catch (err) {
+        console.error(err)
+      }
+    })()
 
-      setStatus('success')
-    } catch (err) {
-      console.error(err)
-      setStatus('error')
-    }
+    setStatus('success')
   }
 
   return (

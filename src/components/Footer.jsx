@@ -36,22 +36,30 @@ export const Footer = () => (
 
         <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-8">
           <div>
-            <h4 className="font-bold text-xs uppercase tracking-[0.2em] text-[var(--color-vborange)] mb-8">Sede Brasil</h4>
+            <h4 className="font-bold text-xs uppercase tracking-[0.2em] text-[var(--color-vborange)] mb-8">Brasil</h4>
             <p className="text-white/60 text-sm leading-relaxed">
-              R. Manifesto, 94, Vila Mariana,<br />São Paulo, SP — 04578-910
+              São Paulo / Rio de Janeiro
             </p>
-            <p className="mt-4 text-white/60 text-sm">+55 11 94.1994-0031</p>
+            <p className="mt-2 text-white/60 text-sm">Tel: +55 (11) 96332 0534</p>
+            <p className="mt-4 text-white/40 text-[13px] leading-relaxed">
+              Estr. do Úna, 225 — Chácara Tropical<br />(Caucaia do Alto), Cotia — SP, Brasil
+            </p>
+            <a href="mailto:contato@viabrcenografia.com" className="mt-4 inline-block text-white/60 hover:text-white transition-colors text-sm">
+              contato@viabrcenografia.com
+            </a>
           </div>
           <div>
             <h4 className="font-bold text-xs uppercase tracking-[0.2em] text-[var(--color-vborange)] mb-8">Presença Global</h4>
             <div className="space-y-6">
               <div>
-                <span className="block text-white font-bold text-xs uppercase tracking-widest mb-1">Miami, USA</span>
-                <p className="text-white/40 text-[13px]">Logistics Hub & Operations</p>
+                <span className="block text-white font-bold text-xs uppercase tracking-widest mb-1">Portugal</span>
+                <p className="text-white/40 text-[13px]">Rua Principal, 135C — Sintra</p>
+                <p className="text-white/40 text-[13px]">Tel: (351) 965 123 352</p>
               </div>
               <div>
-                <span className="block text-white font-bold text-xs uppercase tracking-widest mb-1">Lisboa, PT</span>
-                <p className="text-white/40 text-[13px]">European Design Office</p>
+                <span className="block text-white font-bold text-xs uppercase tracking-widest mb-1">Estados Unidos</span>
+                <p className="text-white/40 text-[13px]">1825 NW 38th Ave, Lauderhill, FL</p>
+                <p className="text-white/40 text-[13px]">Tel: (1) 954 530 7373</p>
               </div>
             </div>
           </div>
