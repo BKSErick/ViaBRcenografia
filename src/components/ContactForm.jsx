@@ -53,6 +53,7 @@ export const ContactForm = () => {
         fd.append('subject', `Novo Lead Contato: ${form.company}`)
         fd.append('Empresa', form.company)
         fd.append('Email', form.email)
+        fd.append('replyto', form.email)
         fd.append('Telefone', form.phone)
         fd.append('Local do Evento', form.location)
         fd.append('Data do Evento', dataEvento)
