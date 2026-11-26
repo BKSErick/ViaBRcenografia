@@ -84,11 +84,11 @@ export const ContactForm = () => {
               Conte a data, o volume e o objetivo. Nossa equipe responde em até 48h úteis com um direcionamento inicial.
             </p>
             <div className="flex flex-col gap-6">
-              <a href="mailto:contato@viabrcenografia.com" className="inline-flex items-center gap-4 text-black hover:opacity-70 transition-opacity font-bold text-lg">
+              <a href="mailto:contato@viabrcenografia.com.br" className="inline-flex items-center gap-4 text-black hover:opacity-70 transition-opacity font-bold text-lg">
                 <span className="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center shrink-0">
                   <Mail size={20} />
                 </span>
-                contato@viabrcenografia.com
+                contato@viabrcenografia.com.br
               </a>
               <a href="https://wa.me/5511963320534" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-4 text-black hover:opacity-70 transition-opacity font-bold text-lg">
                 <span className="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center shrink-0">

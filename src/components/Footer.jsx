@@ -44,8 +44,8 @@ export const Footer = () => (
             <p className="mt-4 text-white/40 text-[13px] leading-relaxed">
               Estr. do Úna, 225 — Chácara Tropical<br />(Caucaia do Alto), Cotia — SP, Brasil
             </p>
-            <a href="mailto:contato@viabrcenografia.com" className="mt-4 inline-block text-white/60 hover:text-white transition-colors text-sm">
-              contato@viabrcenografia.com
+            <a href="mailto:contato@viabrcenografia.com.br" className="mt-4 inline-block text-white/60 hover:text-white transition-colors text-sm">
+              contato@viabrcenografia.com.br
             </a>
           </div>
           <div>
